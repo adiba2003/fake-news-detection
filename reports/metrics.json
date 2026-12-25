@@ -1,0 +1,419 @@
+{
+  "best_model_name": "SGD (Modified Huber)",
+  "models": [
+    {
+      "name": "Dummy Baseline",
+      "cv_f1_mean": 0.0,
+      "cv_f1_std": 0.0,
+      "test_accuracy": 0.5004,
+      "test_precision": 0.0,
+      "test_recall": 0.0,
+      "test_f1": 0.0,
+      "test_f1_ci95": [
+        0.0,
+        0.0
+      ],
+      "test_roc_auc": 0.5,
+      "test_pr_auc": 0.4996,
+      "confusion_matrix": [
+        [
+          631,
+          0
+        ],
+        [
+          630,
+          0
+        ]
+      ],
+      "train_time_sec": 41.65,
+      "inference_ms_per_article": 0.8131,
+      "model_size_mb": 1.14
+    },
+    {
+      "name": "Multinomial NB",
+      "cv_f1_mean": 0.9114,
+      "cv_f1_std": 0.0086,
+      "test_accuracy": 0.9088,
+      "test_precision": 0.9017,
+      "test_recall": 0.9175,
+      "test_f1": 0.9095,
+      "test_f1_ci95": [
+        0.8934,
+        0.9253
+      ],
+      "test_roc_auc": 0.9683,
+      "test_pr_auc": 0.9686,
+      "confusion_matrix": [
+        [
+          568,
+          63
+        ],
+        [
+          52,
+          578
+        ]
+      ],
+      "train_time_sec": 44.58,
+      "inference_ms_per_article": 1.1309,
+      "model_size_mb": 2.06
+    },
+    {
+      "name": "Logistic Regression",
+      "cv_f1_mean": 0.9382,
+      "cv_f1_std": 0.0045,
+      "test_accuracy": 0.9294,
+      "test_precision": 0.9117,
+      "test_recall": 0.9508,
+      "test_f1": 0.9308,
+      "test_f1_ci95": [
+        0.916,
+        0.9446
+      ],
+      "test_roc_auc": 0.9836,
+      "test_pr_auc": 0.9853,
+      "confusion_matrix": [
+        [
+          573,
+          58
+        ],
+        [
+          31,
+          599
+        ]
+      ],
+      "train_time_sec": 46.23,
+      "inference_ms_per_article": 0.8642,
+      "model_size_mb": 1.37
+    },
+    {
+      "name": "Linear SVM (Calibrated)",
+      "cv_f1_mean": 0.9447,
+      "cv_f1_std": 0.0047,
+      "test_accuracy": 0.9413,
+      "test_precision": 0.9357,
+      "test_recall": 0.9476,
+      "test_f1": 0.9416,
+      "test_f1_ci95": [
+        0.9273,
+        0.9542
+      ],
+      "test_roc_auc": 0.9863,
+      "test_pr_auc": 0.9875,
+      "confusion_matrix": [
+        [
+          590,
+          41
+        ],
+        [
+          33,
+          597
+        ]
+      ],
+      "train_time_sec": 48.22,
+      "inference_ms_per_article": 0.9601,
+      "model_size_mb": 2.29
+    },
+    {
+      "name": "SGD (Modified Huber)",
+      "cv_f1_mean": 0.9439,
+      "cv_f1_std": 0.0066,
+      "test_accuracy": 0.9453,
+      "test_precision": 0.9376,
+      "test_recall": 0.954,
+      "test_f1": 0.9457,
+      "test_f1_ci95": [
+        0.9319,
+        0.9581
+      ],
+      "test_roc_auc": 0.9861,
+      "test_pr_auc": 0.9859,
+      "confusion_matrix": [
+        [
+          591,
+          40
+        ],
+        [
+          29,
+          601
+        ]
+      ],
+      "train_time_sec": 40.32,
+      "inference_ms_per_article": 0.8468,
+      "model_size_mb": 1.37
+    }
+  ],
+  "slice_analysis": [
+    {
+      "slice": "Short (5-200w)",
+      "count": 212,
+      "accuracy": 0.9387,
+      "precision": 0.9221,
+      "recall": 0.993,
+      "f1": 0.9562,
+      "roc_auc": 0.9795
+    },
+    {
+      "slice": "Medium (201-600w)",
+      "count": 398,
+      "accuracy": 0.9397,
+      "precision": 0.9574,
+      "recall": 0.95,
+      "f1": 0.9537,
+      "roc_auc": 0.9817
+    },
+    {
+      "slice": "Long (601-1500w)",
+      "count": 513,
+      "accuracy": 0.9532,
+      "precision": 0.9133,
+      "recall": 0.9461,
+      "f1": 0.9294,
+      "roc_auc": 0.9883
+    },
+    {
+      "slice": "Very Long (1501+w)",
+      "count": 138,
+      "accuracy": 0.942,
+      "precision": 0.9643,
+      "recall": 0.9,
+      "f1": 0.931,
+      "roc_auc": 0.9885
+    }
+  ],
+  "dataset_summary": {
+    "raw_rows": 6335,
+    "raw_columns": [
+      "id",
+      "title",
+      "text",
+      "label"
+    ],
+    "clean_rows": 6303,
+    "missing_title_before": 0,
+    "missing_text_before": 0,
+    "missing_label_before": 0,
+    "dropped_invalid_label_rows": 0,
+    "dropped_empty_content_rows": 0,
+    "dropped_very_short_rows": 3,
+    "dropped_duplicate_rows": 29,
+    "real_count": 3154,
+    "fake_count": 3149,
+    "avg_word_count": 787.2,
+    "median_word_count": 608.0,
+    "avg_word_count_real": 883.6,
+    "avg_word_count_fake": 690.7,
+    "min_word_count": 6,
+    "max_word_count": 20904,
+    "source": "fake_or_real_news.csv (George McIntire / lutzhamel mirror)",
+    "dropped_empty_after_clean": 1,
+    "final_rows": 6302,
+    "train_rows": 5041,
+    "test_rows": 1261
+  },
+  "top_fake_features": [
+    {
+      "term": "october",
+      "weight": 3.7072
+    },
+    {
+      "term": "november",
+      "weight": 2.7867
+    },
+    {
+      "term": "article",
+      "weight": 2.0843
+    },
+    {
+      "term": "oct",
+      "weight": 1.9346
+    },
+    {
+      "term": "email",
+      "weight": 1.8816
+    },
+    {
+      "term": "however",
+      "weight": 1.8007
+    },
+    {
+      "term": "election",
+      "weight": 1.774
+    },
+    {
+      "term": "share",
+      "weight": 1.7385
+    },
+    {
+      "term": "hillary",
+      "weight": 1.6843
+    },
+    {
+      "term": "source",
+      "weight": 1.6833
+    },
+    {
+      "term": "print",
+      "weight": 1.6821
+    },
+    {
+      "term": "photo",
+      "weight": 1.6768
+    },
+    {
+      "term": "advertisement",
+      "weight": 1.6736
+    },
+    {
+      "term": "via",
+      "weight": 1.6668
+    },
+    {
+      "term": "mosul",
+      "weight": 1.5586
+    },
+    {
+      "term": "snip",
+      "weight": 1.4278
+    },
+    {
+      "term": "please",
+      "weight": 1.3969
+    },
+    {
+      "term": "breaking",
+      "weight": 1.3902
+    },
+    {
+      "term": "wikileaks",
+      "weight": 1.3579
+    },
+    {
+      "term": "voting",
+      "weight": 1.2944
+    },
+    {
+      "term": "nov",
+      "weight": 1.2905
+    },
+    {
+      "term": "russia",
+      "weight": 1.257
+    },
+    {
+      "term": "podesta",
+      "weight": 1.2469
+    },
+    {
+      "term": "establishment",
+      "weight": 1.2309
+    },
+    {
+      "term": "mainstream",
+      "weight": 1.169
+    }
+  ],
+  "top_real_features": [
+    {
+      "term": "said",
+      "weight": 2.6022
+    },
+    {
+      "term": "gop",
+      "weight": 1.8788
+    },
+    {
+      "term": "conservative",
+      "weight": 1.7453
+    },
+    {
+      "term": "obama",
+      "weight": 1.61
+    },
+    {
+      "term": "president",
+      "weight": 1.5747
+    },
+    {
+      "term": "candidates",
+      "weight": 1.5486
+    },
+    {
+      "term": "also",
+      "weight": 1.4646
+    },
+    {
+      "term": "republicans",
+      "weight": 1.4189
+    },
+    {
+      "term": "fox news",
+      "weight": 1.387
+    },
+    {
+      "term": "presidential",
+      "weight": 1.3806
+    },
+    {
+      "term": "conservatives",
+      "weight": 1.3747
+    },
+    {
+      "term": "marriage",
+      "weight": 1.3499
+    },
+    {
+      "term": "kentucky",
+      "weight": 1.322
+    },
+    {
+      "term": "cruz",
+      "weight": 1.3217
+    },
+    {
+      "term": "sanders",
+      "weight": 1.3102
+    },
+    {
+      "term": "rush",
+      "weight": 1.2929
+    },
+    {
+      "term": "march",
+      "weight": 1.2913
+    },
+    {
+      "term": "sen",
+      "weight": 1.2873
+    },
+    {
+      "term": "tuesday",
+      "weight": 1.2728
+    },
+    {
+      "term": "monday",
+      "weight": 1.2615
+    },
+    {
+      "term": "fox",
+      "weight": 1.2484
+    },
+    {
+      "term": "message",
+      "weight": 1.2412
+    },
+    {
+      "term": "saturday",
+      "weight": 1.2203
+    },
+    {
+      "term": "clinton said",
+      "weight": 1.2055
+    },
+    {
+      "term": "cnn",
+      "weight": 1.2046
+    }
+  ],
+  "vocabulary_size": 30000,
+  "trained_at": "2026-12-26 01:40:24"
+}

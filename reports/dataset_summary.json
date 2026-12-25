@@ -1,0 +1,30 @@
+{
+  "raw_rows": 6335,
+  "raw_columns": [
+    "id",
+    "title",
+    "text",
+    "label"
+  ],
+  "clean_rows": 6303,
+  "missing_title_before": 0,
+  "missing_text_before": 0,
+  "missing_label_before": 0,
+  "dropped_invalid_label_rows": 0,
+  "dropped_empty_content_rows": 0,
+  "dropped_very_short_rows": 3,
+  "dropped_duplicate_rows": 29,
+  "real_count": 3154,
+  "fake_count": 3149,
+  "avg_word_count": 787.2,
+  "median_word_count": 608.0,
+  "avg_word_count_real": 883.6,
+  "avg_word_count_fake": 690.7,
+  "min_word_count": 6,
+  "max_word_count": 20904,
+  "source": "fake_or_real_news.csv (George McIntire / lutzhamel mirror)",
+  "dropped_empty_after_clean": 1,
+  "final_rows": 6302,
+  "train_rows": 5041,
+  "test_rows": 1261
+}

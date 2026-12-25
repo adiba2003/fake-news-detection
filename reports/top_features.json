@@ -1,0 +1,206 @@
+{
+  "fake": [
+    {
+      "term": "october",
+      "weight": 3.7072
+    },
+    {
+      "term": "november",
+      "weight": 2.7867
+    },
+    {
+      "term": "article",
+      "weight": 2.0843
+    },
+    {
+      "term": "oct",
+      "weight": 1.9346
+    },
+    {
+      "term": "email",
+      "weight": 1.8816
+    },
+    {
+      "term": "however",
+      "weight": 1.8007
+    },
+    {
+      "term": "election",
+      "weight": 1.774
+    },
+    {
+      "term": "share",
+      "weight": 1.7385
+    },
+    {
+      "term": "hillary",
+      "weight": 1.6843
+    },
+    {
+      "term": "source",
+      "weight": 1.6833
+    },
+    {
+      "term": "print",
+      "weight": 1.6821
+    },
+    {
+      "term": "photo",
+      "weight": 1.6768
+    },
+    {
+      "term": "advertisement",
+      "weight": 1.6736
+    },
+    {
+      "term": "via",
+      "weight": 1.6668
+    },
+    {
+      "term": "mosul",
+      "weight": 1.5586
+    },
+    {
+      "term": "snip",
+      "weight": 1.4278
+    },
+    {
+      "term": "please",
+      "weight": 1.3969
+    },
+    {
+      "term": "breaking",
+      "weight": 1.3902
+    },
+    {
+      "term": "wikileaks",
+      "weight": 1.3579
+    },
+    {
+      "term": "voting",
+      "weight": 1.2944
+    },
+    {
+      "term": "nov",
+      "weight": 1.2905
+    },
+    {
+      "term": "russia",
+      "weight": 1.257
+    },
+    {
+      "term": "podesta",
+      "weight": 1.2469
+    },
+    {
+      "term": "establishment",
+      "weight": 1.2309
+    },
+    {
+      "term": "mainstream",
+      "weight": 1.169
+    }
+  ],
+  "real": [
+    {
+      "term": "said",
+      "weight": 2.6022
+    },
+    {
+      "term": "gop",
+      "weight": 1.8788
+    },
+    {
+      "term": "conservative",
+      "weight": 1.7453
+    },
+    {
+      "term": "obama",
+      "weight": 1.61
+    },
+    {
+      "term": "president",
+      "weight": 1.5747
+    },
+    {
+      "term": "candidates",
+      "weight": 1.5486
+    },
+    {
+      "term": "also",
+      "weight": 1.4646
+    },
+    {
+      "term": "republicans",
+      "weight": 1.4189
+    },
+    {
+      "term": "fox news",
+      "weight": 1.387
+    },
+    {
+      "term": "presidential",
+      "weight": 1.3806
+    },
+    {
+      "term": "conservatives",
+      "weight": 1.3747
+    },
+    {
+      "term": "marriage",
+      "weight": 1.3499
+    },
+    {
+      "term": "kentucky",
+      "weight": 1.322
+    },
+    {
+      "term": "cruz",
+      "weight": 1.3217
+    },
+    {
+      "term": "sanders",
+      "weight": 1.3102
+    },
+    {
+      "term": "rush",
+      "weight": 1.2929
+    },
+    {
+      "term": "march",
+      "weight": 1.2913
+    },
+    {
+      "term": "sen",
+      "weight": 1.2873
+    },
+    {
+      "term": "tuesday",
+      "weight": 1.2728
+    },
+    {
+      "term": "monday",
+      "weight": 1.2615
+    },
+    {
+      "term": "fox",
+      "weight": 1.2484
+    },
+    {
+      "term": "message",
+      "weight": 1.2412
+    },
+    {
+      "term": "saturday",
+      "weight": 1.2203
+    },
+    {
+      "term": "clinton said",
+      "weight": 1.2055
+    },
+    {
+      "term": "cnn",
+      "weight": 1.2046
+    }
+  ]
+}
