@@ -76,8 +76,8 @@ cd fake-news-detection
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 
-# 2. Install dependencies
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+# 2. Install full dev/training dependencies
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 
 # 3. Download dataset, train models & generate reports
 .\.venv\Scripts\python.exe -m src.train
@@ -88,7 +88,16 @@ python -m venv .venv
 
 Open `http://127.0.0.1:5000` in your browser.
 
-## Deploy to Render (Free)
+## Deploy to Vercel (Recommended — Free & Fast)
+
+To stay well under Vercel's 250 MB serverless bundle limit, inference runs via a **zero-dependency pure-Python engine** (`src/lite_predictor.py` + `models/lite_model.json`, **0.95 MB**) that reproduces the exact scikit-learn TF-IDF + SGD Modified Huber probabilities — so Vercel only needs **`Flask==3.1.3`** (`requirements.txt`):
+
+1. Go to [vercel.com/new](https://vercel.com/new) and sign in with GitHub.
+2. Import **`adiba2003/fake-news-detection`**.
+3. Leave the defaults as-is (auto-configured via `vercel.json` and `api/index.py`).
+4. Click **Deploy** — your live URL will be ready in seconds!
+
+## Deploy to Render (Free Alternative)
 
 This repo includes `render.yaml`, `Procfile`, `runtime.txt`, a lean `requirements-prod.txt`, and the pre-trained `models/fake_news_pipeline.joblib` (`1.37 MB`) so it deploys directly without retraining on the server:
 

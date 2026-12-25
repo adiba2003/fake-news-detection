@@ -10,11 +10,11 @@ from typing import Any, Dict, List
 
 from flask import Flask, jsonify, render_template, request, send_from_directory
 
-from src.predict import FakeNewsPredictor
-
 PROJECT_ROOT = Path(__file__).resolve().parent
 REPORTS_DIR = PROJECT_ROOT / "reports"
 MODELS_DIR = PROJECT_ROOT / "models"
+LITE_MODEL_PATH = MODELS_DIR / "lite_model.json"
+JOBLIB_MODEL_PATH = MODELS_DIR / "fake_news_pipeline.joblib"
 
 app = Flask(
     __name__,
@@ -23,13 +23,23 @@ app = Flask(
 )
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024  # 5 MB upload limit
 
-_predictor: FakeNewsPredictor | None = None
+_predictor = None
+_predictor_engine = "unloaded"
 
 
-def get_predictor() -> FakeNewsPredictor:
-    global _predictor
+def get_predictor():
+    global _predictor, _predictor_engine
     if _predictor is None:
-        _predictor = FakeNewsPredictor()
+        if LITE_MODEL_PATH.exists():
+            from src.lite_predictor import FakeNewsLitePredictor
+
+            _predictor = FakeNewsLitePredictor(model_path=LITE_MODEL_PATH)
+            _predictor_engine = "lite-stdlib"
+        else:
+            from src.predict import FakeNewsPredictor
+
+            _predictor = FakeNewsPredictor(model_path=JOBLIB_MODEL_PATH)
+            _predictor_engine = "sklearn"
     return _predictor
 
 
@@ -47,12 +57,14 @@ def index():
 
 @app.route("/api/health", methods=["GET"])
 def api_health():
-    model_exists = (MODELS_DIR / "fake_news_pipeline.joblib").exists()
+    model_exists = LITE_MODEL_PATH.exists() or JOBLIB_MODEL_PATH.exists()
+    engine = "lite-stdlib" if LITE_MODEL_PATH.exists() else ("sklearn" if JOBLIB_MODEL_PATH.exists() else "missing")
     metadata = _read_json(MODELS_DIR / "model_metadata.json", {})
     return jsonify(
         {
             "status": "ok" if model_exists else "model_missing",
             "model_loaded": model_exists,
+            "engine": engine,
             "best_model_name": metadata.get("best_model_name"),
             "trained_at": metadata.get("trained_at"),
         }

@@ -127,3 +127,25 @@ def test_flask_metrics_endpoint():
     assert "best_model_name" in data
     assert len(data["models"]) >= 4
     assert len(data["slice_analysis"]) >= 1
+
+
+def test_lite_predictor_matches_sklearn_pipeline():
+    import json
+    from pathlib import Path
+    from src.lite_predictor import FakeNewsLitePredictor
+    from src.predict import FakeNewsPredictor
+
+    sklearn_pred = FakeNewsPredictor()
+    lite_pred = FakeNewsLitePredictor()
+
+    samples_path = Path(__file__).resolve().parent.parent / "reports" / "sample_articles.json"
+    samples = json.loads(samples_path.read_text(encoding="utf-8"))
+    for s in samples:
+        a = sklearn_pred.predict(text=s["text"], title=s["title"])
+        b = lite_pred.predict(text=s["text"], title=s["title"])
+        assert a["label"] == b["label"]
+        assert abs(a["fake_probability"] - b["fake_probability"]) < 1e-3
+        assert abs(a["real_probability"] - b["real_probability"]) < 1e-3
+        assert [t["term"] for t in a["fake_signals"]] == [t["term"] for t in b["fake_signals"]]
+        assert [t["term"] for t in a["real_signals"]] == [t["term"] for t in b["real_signals"]]
+
