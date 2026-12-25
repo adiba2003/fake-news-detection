@@ -88,6 +88,19 @@ python -m venv .venv
 
 Open `http://127.0.0.1:5000` in your browser.
 
+## Deploy to Render (Free)
+
+This repo includes `render.yaml`, `Procfile`, `runtime.txt`, a lean `requirements-prod.txt`, and the pre-trained `models/fake_news_pipeline.joblib` (`1.37 MB`) so it deploys directly without retraining on the server:
+
+1. Go to [render.com](https://render.com) and sign in with GitHub.
+2. Click **New + → Web Service** (or **Blueprint** to auto-read `render.yaml`).
+3. Select this repository (`adiba2003/fake-news-detection`).
+4. Settings (auto-filled by `render.yaml`):
+   - **Build Command:** `pip install -r requirements-prod.txt`
+   - **Start Command:** `gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120`
+   - **Instance Type:** Free
+5. Click **Create Web Service** — your live public URL will be ready in ~1–2 minutes!
+
 ## CLI Prediction
 
 ```powershell
